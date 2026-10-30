@@ -1,0 +1,13 @@
+import pygame
+import random
+
+w_width = 1000
+w_height = 500
+
+def load_world():  
+    for i in range(50):
+        yarn = pygame.image.load('fish_brown_outline.png')
+        x = random.randint(0,w_width)
+        y = random.randint(0,w_height)
+        screen.blit(yarn,(x,y))
+        #need to create yarn first

@@ -1,6 +1,9 @@
 import pygame
 from final_utilities import *
+from thecat import *
+import time
 
+clock = pygame.time.Clock()
 pygame.init()
 
 w_width = 1000
@@ -10,6 +13,7 @@ screen = pygame.display.set_mode((w_width,w_height))
 pygame.display.set_caption("Final Game(Name TBD)")
 QUIT = 256
 
+cat = Cat(0,0)
 
 running = True
 while running:
@@ -18,10 +22,11 @@ while running:
             running = False
    
         screen.fill((194,252,228))
-        
+    cat.update()
 
     
-    draw_cat(screen)
+    cat.draw(screen)
     pygame.display.flip()
+    clock.tick(10)
     
 pygame.quit()

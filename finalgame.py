@@ -18,10 +18,10 @@ while running:
             running = False
    
         screen.fill((194,252,228))
-        load_world()
+        
 
     
-    
+    draw_cat(screen)
     pygame.display.flip()
     
 pygame.quit()

@@ -4,10 +4,6 @@ import random
 w_width = 1000
 w_height = 500
 
-class Cat(pygame.sprite.Sprite):
-    def __init__(self, x y):
-    
-
 
 def load_world(screen):  
     for i in range(5):

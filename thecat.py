@@ -1,7 +1,6 @@
 import pygame
-
+from final_utilities import *
 CAT_SPEED = 2
-
 
 class Cat(pygame.sprite.Sprite):
     def __init__(self, x, y):
@@ -38,14 +37,14 @@ class Cat(pygame.sprite.Sprite):
             self.vx = 0
             
     
-    def update(self):
+    def update(self,walls):
         self.imageindex += 1
         if self.imageindex >= 7:
             self.imageindex = 0
         self.image = self.catimages[self.imageindex]
         
-        if self.rect.top < 0:
-            self.rect.top = 0
+        if self.rect.top < 100:
+            self.rect.top = 100
             self.vy = 0 
         if self.rect.bottom > 600:
             self.rect.bottom = 600
@@ -61,7 +60,20 @@ class Cat(pygame.sprite.Sprite):
             self.image = pygame.transform.flip(self.image, True, False)
         
         self.rect.x += self.vx
+        for wall in walls:
+            if self.rect.colliderect(wall):
+                if self.vx > 0:
+                    self.rect.right = wall.left
+                if self.vx < 0:
+                    self.rect.left = wall.right
+                    
         self.rect.y += self.vy
+        for wall in walls:
+            if self.rect.colliderect(wall):
+                if self.vy > 0:
+                    self.rect.bottom = wall.top
+                if self.vy < 0:
+                    self.rect.top = wall.bottom
         
     def draw(self, screen):
         screen.blit(self.image, self.rect)

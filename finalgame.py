@@ -2,6 +2,7 @@ import pygame
 from final_utilities import *
 from thecat import *
 import time
+from fish_spawn import *
 
 clock = pygame.time.Clock()
 pygame.init()
@@ -14,19 +15,15 @@ pygame.display.set_caption("Kitten in the Kitchen")
 QUIT = 256
 
 game_background = create_background(screen)
-cat = Cat(500,132)
 loadingscrn = create_loadingscreen(screen)
 walls = define_walls()
 
-"""my_font = pygame.font.Font("cutefont.otf",100)
-text = my_font.render("Kitten in the Kitchen", True,(250,250,250))
-text_rect = text.get_rect()
-text_rect.center = (500,250)
+cat = Cat(500,232)
 
-my_font2 = pygame.font.Font("cutefont.otf",40)
-text2 = my_font2.render("Press the Space Bar to begin", True,(250,250,250))
-text2_rect = text2.get_rect()
-text2_rect.center = (500,400)"""
+fish = Fish(0,0)
+spawn_fish = fish.spawn_fish(walls)
+fish_collected = 0
+font = pygame.font.Font("cutefont.otf",30)
 
 running = True
 while running:
@@ -44,12 +41,27 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    cat.handle_event(event)
+        cat.handle_event(event)
     cat.update(walls)
+    
+    for spot in spawn_fish[:]:
+        if cat.rect.collidepoint(spot):
+            spawn_fish.remove(spot)
+            fish_collected += 1
+            
+    if len(spawn_fish) == 0:
+        spawn_fish = fish.spawn_fish(walls)
+    
 
     screen.fill((18, 24, 36))
     screen.blit(game_background, (0,100))
+    for x, y in spawn_fish:
+        screen.blit(fish.image, (x-16, y-16))
     cat.draw(screen)
+    score_text = font.render("Fish collected   " + str(fish_collected), True, (255,255,255))
+    score_text_rect = score_text.get_rect()
+    score_text_rect.center = (30,35)
+    screen.blit(score_text, (30,35))
     pygame.display.flip()
     clock.tick(50)
     

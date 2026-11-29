@@ -27,7 +27,7 @@ def define_walls():
         pygame.Rect(0,200,60,330),
         pygame.Rect(210,310,175,75),
         pygame.Rect(385,348,48,36),
-        pygame.Rect(750,300,100,150),
+        pygame.Rect(765,305,70,115),
         pygame.Rect(940,200,75,330),
         pygame.Rect(0,532,435,70),
         pygame.Rect(615,532,400,75)

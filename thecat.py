@@ -62,9 +62,9 @@ class Cat(pygame.sprite.Sprite):
         self.rect.x += self.vx
         for wall in walls:
             if self.rect.colliderect(wall):
-                if self.vx > 0:
+                if self.rect.right >= wall.left:
                     self.rect.right = wall.left
-                if self.vx < 0:
+               
                     self.rect.left = wall.right
                     
         self.rect.y += self.vy

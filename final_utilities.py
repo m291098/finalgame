@@ -22,14 +22,14 @@ def create_loadingscreen(screen):
 
 def define_walls():
     walls= [
-        pygame.Rect(0,100,450,100),
-        pygame.Rect(550,100,450,100),
-        pygame.Rect(0,200,75,330),
-        pygame.Rect(200,300,200,120),
-        pygame.Rect(400,340,50,80),
+        pygame.Rect(0,100,435,50),
+        pygame.Rect(565,100,450,50),
+        pygame.Rect(0,200,60,330),
+        pygame.Rect(210,310,175,75),
+        pygame.Rect(385,348,48,36),
         pygame.Rect(750,300,100,150),
-        pygame.Rect(925,200,75,330),
-        pygame.Rect(0,520,450,70),
-        pygame.Rect(600,520,400,75)
+        pygame.Rect(940,200,75,330),
+        pygame.Rect(0,532,435,70),
+        pygame.Rect(615,532,400,75)
         ]
     return walls

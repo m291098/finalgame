@@ -10,16 +10,15 @@ Use the arrow keys to navigate around the kitchen, avoiding collision with the e
 ## Achievements
 - Keyboard King (use arrows to navigate)
 - Tiler (fish that pop up at random points)
-- Sound Blaster
-- Level Up (more cats spawn as 
-- Points-R-Us
-- Over Achiever (?)
-- Terminator
-- Textual
-- Shifting Screens
-- Tick Tock
-- Fancy Fonts
-- The Walls are Hard
-- Muzak
-- Great Graphics
-- Main Menu (?)
+- Sound Blaster (background music, collecting points, losing points, dying by evil cat)
+- Level Up (more cats spawn as you make it further along)
+- Points-R-Us (tracks amount of fish collected)
+- Terminator (evil cats avoid walls)
+- Textual (text generated for timer, point tracker, game over screen that changes depending on reason why game ended)
+- Shifting Screens (title screen, instructions, game screen, game over)
+- Tick Tock (25 second countdown timer)
+- Fancy Fonts (font found online)
+- The Walls are Hard (counters/tables are bounded and cannot be crossed by any character)
+- Muzak (background music)
+- Great Graphics (cat and evil cat animation)
+- Main Menu (shows start, high score, etc)

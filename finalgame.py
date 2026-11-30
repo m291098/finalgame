@@ -79,6 +79,7 @@ while running:
     
 
 #actual game loop
+whygameover = ''
 running = True
 starting_time = pygame.time.get_ticks() #starting to count time here
 while running:
@@ -93,6 +94,7 @@ while running:
     
     #game ends if timer runs out
     if time_left <=0:
+        whygameover = 'You ran out of time'
         running = False
     
     for spot in spawn_fish[:]:
@@ -108,6 +110,7 @@ while running:
         #game ends if evil cat catches you
         if cat.rect.colliderect(evil_cat.rect):
             pygame.mixer.Sound.play(caught)
+            gameoverwhy = 'Evil cat got you'
             running = False
             
     #evil cat can steal fish from you    
@@ -124,6 +127,7 @@ while running:
         
         if cat.rect.colliderect(evil_cat4.rect):
             pygame.mixer.Sound.play(caught)
+            gameoverwhy = 'Evil cat got you'
             running = False
                      
     for spot in spawn_fish[:]:
@@ -138,6 +142,7 @@ while running:
         
         if cat.rect.colliderect(evil_cat2.rect):
             pygame.mixer.Sound.play(caught)
+            gameoverwhy = 'Evil cat got you'
             running = False
                      
     for spot in spawn_fish[:]:
@@ -152,6 +157,7 @@ while running:
         
         if cat.rect.colliderect(evil_cat3.rect):
             pygame.mixer.Sound.play(caught)
+            gameoverwhy = 'Evil cat got you'
             running = False
                      
     for spot in spawn_fish[:]:
@@ -203,5 +209,36 @@ while running:
 
 if fish_collected > high_score:
     high_score = fish_collected
+    
+#game over screen
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type ==pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+    
+    screen.fill((18,24,36))
+#Game Over title
+    end_text = font.render("GAME OVER", True, (255,80,80))
+    end_rect = end_text.get_rect(center = (500, 150))
+    screen.blit(end_text, end_rect)
+
+#reason game is over
+    why_text = font.render(gameoverwhy, True, (255,255,255))
+    why_rect = why_text.get_rect(center = (500, 300))
+    screen.blit(why_text, why_rect)
+#fish collected score    
+    collected_text = font.render("FISH COLLECTED  " + str(fish_collected), True, (255,255,255))
+    collected_rect = collected_text.get_rect(center = (500, 370))
+    screen.blit(collected_text, collected_rect)
+    
+#display high score    
+    high_text = font.render("HIGH SCORE  " + str(high_score), True, (255,255,255))
+    high_rect = high_text.get_rect(center = (500, 440))
+    screen.blit(high_text, high_rect)
+
+    pygame.display.flip()
 
 pygame.quit()

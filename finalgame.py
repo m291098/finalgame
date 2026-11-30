@@ -30,15 +30,21 @@ cat = Cat(500,232)
 fish = Fish(0,0)
 spawn_fish = fish.spawn_fish(walls)
 evil_cat = Evil(150, 400)
+evil_cat2 = Evil(800, 200)
+evil_cat3 = Evil(500,232)
+evil_cat4 = Evil(700, 300)
 
 #initialize scores
 fish_collected = 0
 high_score = 0
 total_time = 26
 
+#font and sounds
 font = pygame.font.Font("cutefont.otf",50)
 collect = pygame.mixer.Sound('collect.mp3')
 stolen = pygame.mixer.Sound('stolen.mp3')
+caught = pygame.mixer.Sound('caught.mp3')
+spawn = pygame.mixer.Sound('spawn.mp3')
 
 #intro screen
 running = True
@@ -95,12 +101,13 @@ while running:
             spawn_fish.remove(spot)
             fish_collected += 1
 
-#evil cat enters the game after 4 seconds
-    if time_left <= 22:
+#evil cat enters the game after 3 seconds
+    if time_left <= 23:
         evil_cat.update(walls, cat)
         
         #game ends if evil cat catches you
         if cat.rect.colliderect(evil_cat.rect):
+            pygame.mixer.Sound.play(caught)
             running = False
             
     #evil cat can steal fish from you    
@@ -108,7 +115,50 @@ while running:
         if evil_cat.rect.collidepoint(spot):
             pygame.mixer.Sound.play(stolen)
             spawn_fish.remove(spot)
-            fish_collected -= 1           
+            fish_collected -= 1 
+
+            
+     #making a second evil cat with 18 seconds left
+    if time_left <=18:
+        evil_cat4.update(walls, cat)
+        
+        if cat.rect.colliderect(evil_cat4.rect):
+            pygame.mixer.Sound.play(caught)
+            running = False
+                     
+    for spot in spawn_fish[:]:
+        if evil_cat4.rect.collidepoint(spot):
+            pygame.mixer.Sound.play(stolen)
+            spawn_fish.remove(spot)
+            fish_collected -= 1
+            
+    #making a second evil cat with 12 seconds left
+    if time_left <=12:
+        evil_cat2.update(walls, cat)
+        
+        if cat.rect.colliderect(evil_cat2.rect):
+            pygame.mixer.Sound.play(caught)
+            running = False
+                     
+    for spot in spawn_fish[:]:
+        if evil_cat2.rect.collidepoint(spot):
+            pygame.mixer.Sound.play(stolen)
+            spawn_fish.remove(spot)
+            fish_collected -= 1
+    
+     #making a third evil cat with 5 seconds left
+    if time_left <=5:
+        evil_cat3.update(walls, cat)
+        
+        if cat.rect.colliderect(evil_cat3.rect):
+            pygame.mixer.Sound.play(caught)
+            running = False
+                     
+    for spot in spawn_fish[:]:
+        if evil_cat3.rect.collidepoint(spot):
+            pygame.mixer.Sound.play(stolen)
+            spawn_fish.remove(spot)
+            fish_collected -= 1
  
     if len(spawn_fish) == 0:
         spawn_fish = fish.spawn_fish(walls)
@@ -118,9 +168,23 @@ while running:
     for x, y in spawn_fish:
         screen.blit(fish.image, (x-16, y-16))
     cat.draw(screen)
-    #drawing evil cat after 4 seconds
-    if time_left <= 22:
+    #drawing evil cat after 3 seconds
+    if time_left <= 23:
+        pygame.mixer.Sound.play(spawn)
         evil_cat.draw(screen)
+        
+    if time_left <=18:
+        pygame.mixer.Sound.play(spawn)
+        evil_cat4.draw(screen)
+        
+    #drawing second evil cat with 22s left
+    if time_left <=12:
+        pygame.mixer.Sound.play(spawn)
+        evil_cat2.draw(screen)
+        
+    if time_left <=5:
+        pygame.mixer.Sound.play(spawn)
+        evil_cat3.draw(screen)
     
     #score at top of screen
     score_text = font.render("FISH COLLECTED  " + str(fish_collected), True, (255,255,255))

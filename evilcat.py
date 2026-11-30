@@ -15,8 +15,10 @@ class Evil(pygame.sprite.Sprite):
         self.imageindex = 0
         self.rect = self.image.get_rect()
         self.rect.center = (x,y)
-        self.speed = 5
-        self.going_left = False
+        #random starting speed, random direction to travel
+        self.speed = random.randint(1, 10)
+        self.vx = random.choice([-self.speed, self.speed])
+        self.vy = random.choice([-self.speed, self.speed])
             
     
     def update(self, walls, cat):
@@ -24,49 +26,36 @@ class Evil(pygame.sprite.Sprite):
         if self.imageindex >= 7:
             self.imageindex = 0
         self.image = self.catimages[self.imageindex]
-                    
-        #moving towards player cat in x direction
-        if cat.rect.x > self.rect.x:
-            self.rect.x += self.speed
-        elif cat.rect.x < self.rect.x:
-            self.rect.x -= self.speed
-            self.going_left = True
         
-        if self.going_left == True:
+        
+        if self.vx < 0:
             self.image = pygame.transform.flip(self.image, True, False)
                         
+        self.rect.x += self.vx
         for wall in walls:
             if self.rect.colliderect(wall):
-                if cat.rect.x > self.rect.x:
-                    self.rect.x -= self.speed
-                else:
-                    self.rect.x += self.speed
-                    
-        #moving towards cat in y direction
-        if cat.rect.y > self.rect.y:
-            self.rect.y += self.speed
-        elif cat.rect.y < self.rect.y:
-            self.rect.x -= self.speed
-            
+                    self.rect.x -= self.vx
+                    self.vx = -self.vx
+               #changing directions, bouncing off wall     
+     
+        self.rect.y += self.vy
         for wall in walls:
             if self.rect.colliderect(wall):
-                if cat.rect.y > self.rect.y:
-                    self.rect.y -= self.speed
-                else:
-                    self.rect.y += self.speed
+                    self.rect.y -= self.vy
+                    self.vy = -self.vy
   
         if self.rect.top < 100:
             self.rect.top = 100
-            self.vy = 0 
+            self.vy = -self.vy
         if self.rect.bottom > 600:
             self.rect.bottom = 600
-            self.vy = 0      
+            self.vy = -self.vy
         if self.rect.left < 0:
             self.rect.left = 0
-            self.vx = 0            
+            self.vx = -self.vx
         if self.rect.right > 1000:
             self.rect.right = 1000
-            self.vx = 0
+            self.vx = -self.vx
             
             
     def draw(self, screen):

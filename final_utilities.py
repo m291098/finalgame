@@ -26,6 +26,12 @@ def create_instructions(screen):
     instructions.blit(instructions_img, (0,0))
     return instructions
 
+def create_gameover(screen):
+    gameover = pygame.Surface((width, height))
+    gameover_img = pygame.image.load()
+    gameover.blit(gameover_img, (0,0))
+    return gameover
+
 def define_walls():
     walls= [
         pygame.Rect(0,100,435,50),

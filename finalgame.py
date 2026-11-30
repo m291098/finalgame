@@ -14,8 +14,12 @@ screen = pygame.display.set_mode((w_width,w_height))
 pygame.display.set_caption("Kitten in the Kitchen")
 QUIT = 256
 
+pygame.mixer.music.load('bgmusic.mp3')
+pygame.mixer.music.play(0)
+pygame.mixer.music.set_volume(0.5)
 game_background = create_background(screen)
 loadingscrn = create_loadingscreen(screen)
+instructions = create_instructions(screen)
 walls = define_walls()
 
 cat = Cat(500,232)
@@ -24,7 +28,9 @@ fish = Fish(0,0)
 spawn_fish = fish.spawn_fish(walls)
 fish_collected = 0
 font = pygame.font.Font("cutefont.otf",30)
+collect = pygame.mixer.Sound('collect.mp3')
 
+#intro screen
 running = True
 while running:
     for event in pygame.event.get():
@@ -32,10 +38,27 @@ while running:
             quit_game()
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             running = False
+    
     screen.fill((18,24,36))
     screen.blit(loadingscrn, (0,0))
     pygame.display.flip()
+
+
+#game instructions
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type ==pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+                
+    screen.fill((18,24,36))
+    screen.blit(instructions, (0,0))
+    pygame.display.flip()
     
+
+#actual game loop
 running = True
 while running:
     for event in pygame.event.get():
@@ -46,6 +69,7 @@ while running:
     
     for spot in spawn_fish[:]:
         if cat.rect.collidepoint(spot):
+            pygame.mixer.Sound.play(collect)
             spawn_fish.remove(spot)
             fish_collected += 1
             

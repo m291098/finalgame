@@ -20,6 +20,12 @@ def create_loadingscreen(screen):
     loading_screen.blit(loading_img, (0,0))
     return loading_screen
 
+def create_instructions(screen):
+    instructions = pygame.Surface((width, height))
+    instructions_img = pygame.image.load("instructions.jpg")
+    instructions.blit(instructions_img, (0,0))
+    return instructions
+
 def define_walls():
     walls= [
         pygame.Rect(0,100,435,50),
